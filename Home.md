@@ -6,3 +6,6 @@ Our first starting point is a well explained scripted approach in this post: htt
 * [Installing Grub Bootloader](https://github.com/keithy/usb-gpt-multiboot/wiki/Installing+Grub+Bootloader)
 * Manually Add ISO Boot Images to the USB Stick
 * [Generate Grub Menu's](https://github.com/keithy/usb-gpt-multiboot/wiki/Generate+Grub+Menus)
+
+### Reference:
+* https://truthseekers.io/everything-you-need-to-know-to-dual-boot-uefi-gpt-bios-mbr-partitions-swap-space-and-more/
