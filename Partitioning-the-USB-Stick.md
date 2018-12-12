@@ -1,13 +1,13 @@
-Looking through the `mk-grub-n-iso` script, the first step is a manual partition of the target drive, and the original script curiously suggests an msdos partition scheme. Since these old iMacs will only boot from a USB stick with a GPT partition table we set about learning too much about hybrid MBR/GPT formatting schemes: https://www.rodsbooks.com/gdisk/hybrid.html
+The first step is a manual partition of the target drive, and the original script curiously suggests an msdos partition scheme. Since these old iMacs will only boot from a USB stick with a GPT partition table we set about learning too much about hybrid MBR/GPT formatting schemes: https://www.rodsbooks.com/gdisk/hybrid.html
 
 Our chosen scheme (for a 32Gb USB 3 stick) is to format the disk as follows:
 
 1. MAIN - fat32 partition for the bootloaders and all of the content (size of individual files is limited to 4Gb).
 2. PERSIST - A second fat32 partition for LiveCD persistance
-3. MACOSINST - an hfs+ partition that can boot to a Mac OS X installer.
+3. MACOSINST - an hfs+ partition that can boot to a Mac OS X installer (and Utilities).
 4. REFIND - 50Mb hfs+ partition for the "refind" bootloader. 
 
-If the refind bootloader is available in the REFIND partition (installed with the --own-hfs option) then the MacOS System Startup preference pane will be able to select and remember this option; starting with the option key pressed will also offer refind as an option.
+If the `refind` bootloader is available in the REFIND partition (installed with the --own-hfs option) then the MacOS System Startup preference pane will be able to select and remember this option; restarting with the option key pressed will also offer `refind` as an option.
 ```
 sudo sudo apt-get install hfsprogs # Needed to add hfs capabilities to gparted
 ```
