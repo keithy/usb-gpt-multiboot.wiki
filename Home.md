@@ -3,3 +3,6 @@ Rationale: Wanting to have multi-bootable usb-stick that supports old white iMac
 Our first starting point is a well explained scripted approach in this post: https://ubuntuforums.org/showthread.php?t=2259682&p=13302278#post13302278 (FYI. We are using Elementary OS 5.0, a child of Ubuntu, to work in.)
 
 * [Partitioning the USB Stick](https://github.com/keithy/usb-gpt-multiboot/wiki/Partitioning+the+USB+Stick)
+* [Installing Grub Bootloader](https://github.com/keithy/usb-gpt-multiboot/wiki/Installing+Grub+Bootloader)
+* Manually Add ISO Boot Images to the USB Stick
+* [Generate Grub Menu's](https://github.com/keithy/usb-gpt-multiboot/wiki/Generate+Grub+Menus)
