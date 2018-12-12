@@ -14,7 +14,7 @@ Here goes:
 1. Using gparted, partition our USB pendrive to use a GPT partitioning scheme.
 2. Make the first partition filling most of the drive
 3. Make a second hfs+ (small ~300Mb) partition at the end of the drive.
-4. (Optional) make an hfs+ partition for the Snow Leopard install DVD (best OS for white imacs)
+4. (Optional) make an hfs+ partition for the Snow Leopard install DVD (best MacOS for white imacs)
 
 The result
 ```
@@ -24,4 +24,15 @@ Number  Start (sector)    End (sector)  Size       Code  Name
    3        45623296        59959295   6.8 GiB     AF00  SNOWLEOPARD
    4        59959296        60061695   50.0 MiB    AF00  REFIND
 ```
+Thinking Hybrid MBR: https://www.rodsbooks.com/gdisk/hybrid.html
 
+1. Using GPT fdisk aka. gdisk, selected 1,2, and 4 for Hybridisation
+2. Answered yes to `Place EFI GPT (0xEE) partition first in MBR (good for GRUB)? (Y/N): Y`
+3. Accepted defaults to all other questions.
+```
+Number  Boot  Start Sector   End Sector   Status      Code
+   1                     1         2047   primary     0xEE
+   2      *           2048     39479295   primary     0x07
+   3              39479296     45623295   primary     0x07
+   4              59959296     60061695   primary     0xAF
+```
