@@ -1,4 +1,4 @@
-Looking through the `mk-grub-n-iso` script, the first step is a manual partition of the target drive, and the original script suggests an msdos partition scheme. Since these old iMacs will only boot from a USB stick with a GPT partition table we set about learning too much about hybrid MBR/GPT formatting schemes: https://www.rodsbooks.com/gdisk/hybrid.html
+Looking through the `mk-grub-n-iso` script, the first step is a manual partition of the target drive, and the original script curiously suggests an msdos partition scheme. Since these old iMacs will only boot from a USB stick with a GPT partition table we set about learning too much about hybrid MBR/GPT formatting schemes: https://www.rodsbooks.com/gdisk/hybrid.html
 
 Our chosen scheme (for a 32Gb USB 3 stick) is to format the disk with a main fat32 partition for the bootloaders and all of the content, a second fat32 partition for LiveCD persistance, an hfs+ partition that can boot to a Snow Leopard installer CD and a 300Mb hfs+ partition for the "refind" bootloader. If the refind bootloader is available in that partition (installed with the --own-hfs option) then the MacOS System Startup selecting tool will be able to select and remember this option; starting with the option key pressed will also offer refind as an option.
 ```
@@ -31,3 +31,5 @@ Number  Boot  Start Sector   End Sector   Status      Code
    3              39479296     45623295   primary     0x07
    4              59959296     60061695   primary     0xAF
 ```
+
+The result can be exported via `sudo gdisk /dev/sdb` option "b", and imported via options, "r,l". In this instance the file is saved as `sdb-32Gb.gpt` for recreating/repairing a 32Gb USB Stick.
