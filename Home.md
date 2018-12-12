@@ -16,3 +16,12 @@ Here goes:
 3. Make a second hfs+ (small ~300Mb) partition at the end of the drive.
 4. (Optional) make an hfs+ partition for the Snow Leopard install DVD (best OS for white imacs)
 
+The result
+```
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048        39479295   18.8 GiB    0700  MAIN
+   2        39479296        45623295   2.9 GiB     0700  PERSIST
+   3        45623296        59959295   6.8 GiB     AF00  SNOWLEOPARD
+   4        59959296        60061695   50.0 MiB    AF00  REFIND
+```
+
