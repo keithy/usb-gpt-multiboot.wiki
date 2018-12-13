@@ -6,6 +6,7 @@ The 'built-in' firmware bootloader looks for hfs+ and fat partitions, displaying
 
 For an internal disk, it is probably best to remove any hybrid MBR if present. This can be done using `sudo gdisk \dev\sda` using the options "x,n,w".
 
+## Refind
 In order to boot to the refind bootloader: Create a small hfs+ partition (~100Mb), and using the `./install-refind --ownhfs /dev/sdaX` also adds the refind option to the StartUp manager. A custom icon can be placed in the volume (.VolumeIcon.icns), and a custom `SystemVersion.plist` added .
 
 ![Refind Icon](https://raw.githubusercontent.com/pradyumnasagar/tux4ubuntu/master/tux-refind-theme/icons/os_refind.png)
