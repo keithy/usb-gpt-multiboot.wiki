@@ -7,12 +7,15 @@ The 'built-in' firmware bootloader looks for hfs+ and fat partitions, displaying
 For an internal disk, it is probably best to remove any hybrid MBR if present. This can be done using `sudo gdisk \dev\sda` using the options "x,n,w".
 
 ## Refind
-In order to boot to the refind bootloader: Create a small hfs+ partition (~100Mb), and using the `./install-refind --ownhfs /dev/sdaX` also adds the refind option to the StartUp manager. A custom icon can be placed in the volume (.VolumeIcon.icns), and a custom `SystemVersion.plist` added .
+In order to boot to the [refind bootloader](http://www.rodsbooks.com/refind/): Create a small hfs+ partition (~100Mb), and using the `./install-refind --ownhfs /dev/sdaX` also adds the refind option to the StartUp manager. A custom icon can be placed in the volume (.VolumeIcon.icns), and a custom `SystemVersion.plist` added .
 
 ![Refind Icon](https://raw.githubusercontent.com/pradyumnasagar/tux4ubuntu/master/tux-refind-theme/icons/os_refind.png)
 
-## Also Usful
+## Other Customisations
 
 The Apple boot logo is `/System/Library/CoreServices/BootLogo.png`, and there you will also find `DefaultDesktop.jpg`, and SystemVersion.plist.
+
+And not forgetting `sudo nvram SystemAudioVolume=%80`
 ## Useful References
 * https://askubuntu.com/questions/831161/dual-booting-os-x-or-macos-with-linux-without-refind
+* https://www.howtogeek.com/260693/how-to-disable-the-boot-sound-or-startup-chime-on-a-mac/
