@@ -1,6 +1,6 @@
 ## Booting on the iMac (oldschool white imac 2006)
 
-Taming the built in bootloader (the one that kicks in when you hold the option key down on restarting) to boot other things. 
+_Taming the built in bootloader (the one that kicks in when you hold the option key down on restarting) to boot other things. _
 
 The 'built-in' firmware bootloader looks for hfs+ and fat partitions, displaying the icons of those volumes for the user to choose. These icons can be changed in Finder's get-info panel for each volume (.VolumeIcon.icns file); The names are provided by the file `/System/Library/CoreServices/SystemVersion.plist`. 
 
