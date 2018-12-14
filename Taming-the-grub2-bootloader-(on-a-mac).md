@@ -4,7 +4,7 @@ From the user-interface point of view the whole grub-install process is very bro
 
 Macs even old iMacs already contain an EFI based bootloader which appears in response to holding down the option key on boot. Secondly, many are using refind as a bootmanager, which also invokes an EFI based boot. The MBR bootloader is definitely not needed.
 
-However, it appears that the standard grub-install process that a linux distribution may perform is likely to install an MBR bootloader, and come with a non-efi (i368pc) version of grub2 in the /boot/grub.
+However, it appears that the standard `grub-install` process that a linux distribution may perform is likely to install an MBR bootloader, and come with a non-efi (i368pc) version of grub2 in the /boot/grub.
 
 For the target system (in this case the oldschool white imac 2006) an i386-efi edition of grub2 is required to start the linux OS, but without the efi based grub bootloader (if using refind). However grub-install appears unable to provide this, it always wants to provide a bootloader. The only way around this appears to be to fake it until we make it.
 
