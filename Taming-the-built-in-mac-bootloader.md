@@ -1,4 +1,4 @@
-## Booting on the iMac (oldschool white imac 2006)
+> Note this refers to Booting on an old iMac (oldschool white imac 2006)
 
 _Taming the built in bootloader (the one that kicks in when you hold the option key down on restarting) to boot other things._
 
