@@ -6,7 +6,7 @@ The 'built-in' firmware bootloader looks for hfs+ and fat partitions, displaying
 
 If a Hybrid MBR is present on the disk, and any of its 4 partitions is flagged as bootable, it puts up an additional "Windows" option (with a generic HDD disk icon), and offers to boot from that disk. This will work if there is an MBR bootloader present (such as grub). 
 
-For an internal disk, it is probably best to remove any hybrid MBR if present. This can be done using `sudo gdisk \dev\sda` using the options "x,n,w". However, if you are dual-booting other OS (e.g. using refind to boot linux), make sure that these options are not using the MBR. See [Taming the grub2 boatloader](https://github.com/keithy/usb-gpt-multiboot/wiki/Taming-the-grub2-bootloader) for details.
+For an internal disk, it is probably best to remove any hybrid MBR if present. This can be done using `sudo gdisk \dev\sda` using the options "x,n,w". However, if you are dual-booting other OS, make sure that these options are not using the MBR (e.g. when  using refind to boot linux refers to the selection as a "legacy boot"). See [Taming the grub2 boatloader](https://github.com/keithy/usb-gpt-multiboot/wiki/Taming-the-grub2-bootloader) for details.
 
 ## Refind
 In order to boot to the [refind bootloader](http://www.rodsbooks.com/refind/): Create a small hfs+ partition (~100Mb), and using the `./install-refind --ownhfs /dev/sdaX` also adds the refind option to the StartUp manager. A custom icon can be placed in the volume (.VolumeIcon.icns), and a custom `SystemVersion.plist` added .
