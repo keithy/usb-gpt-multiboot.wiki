@@ -2,7 +2,9 @@
 
 Taming the built in bootloader (the one that kicks in when you hold the option key down on restarting) to boot other things. 
 
-The 'built-in' firmware bootloader looks for hfs+ and fat partitions, displaying the icons of those volumes for the user to choose. These icons can be changed in Finder's get-info panel for each volume (.VolumeIcon.icns file); The names are provided by the file `/System/Library/CoreServices/SystemVersion.plist`. If a Hybrid MBR is present on the disk, and any of its 4 partitions is flagged as bootable, it puts up an additional "Windows" option (with a generic HDD disk icon), and offers to boot from that disk. This will work if there is an MBR bootloader present (such as grub). 
+The 'built-in' firmware bootloader looks for hfs+ and fat partitions, displaying the icons of those volumes for the user to choose. These icons can be changed in Finder's get-info panel for each volume (.VolumeIcon.icns file); The names are provided by the file `/System/Library/CoreServices/SystemVersion.plist`. 
+
+If a Hybrid MBR is present on the disk, and any of its 4 partitions is flagged as bootable, it puts up an additional "Windows" option (with a generic HDD disk icon), and offers to boot from that disk. This will work if there is an MBR bootloader present (such as grub). 
 
 For an internal disk, it is probably best to remove any hybrid MBR if present. This can be done using `sudo gdisk \dev\sda` using the options "x,n,w". However, if you are dual-booting other OS (e.g. using refind to boot linux), make sure that these options are not using the MBR. See [Taming the grub2 boatloader](https://github.com/keithy/usb-gpt-multiboot/wiki/Taming-the-grub2-bootloader) for details.
 
