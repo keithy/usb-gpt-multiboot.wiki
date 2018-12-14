@@ -1,6 +1,6 @@
 > Note: this refers to Booting on an old iMac (oldschool white imac 2006)
  
-From the user-interface point of view the whole grub-install process is very broken, because it tends to do things automatically without clear explanation. The command-line interface seems pre-disposed to ruin your day, it does provides options for disabling stuff off that might ruin your day which is arguably the wrong way around. This is made ten times worse, since we users often don't really understand things sufficiently. Add to this that installing distros (ubuntu etc.) from linux live CD's expect you to install a bootloader, and don't provide any option not to, the chances are you will end up cleaning up the mess afterwards.
+From the user-interface point of view the whole grub-install process is very broken, because it tends to do things automatically without clear explanation. The command-line interface has optional options available to disable the stuff, without which it seems pre-disposed to ruin your day; this is arguably the wrong way around. This is made ten times worse, since we users often don't really understand things sufficiently. Add to this that installing distros (ubuntu etc.) from linux live CD's expect you to install a bootloader, and don't provide any option not to, the chances are you will end up cleaning up the mess afterwards.
 
 Mac's even old iMacs already contain an EFI based bootloader which appears in response to holding down the option key on boot. Secondly, many are using refind as a bootmanager, which also invokes an EFI based boot.
 
