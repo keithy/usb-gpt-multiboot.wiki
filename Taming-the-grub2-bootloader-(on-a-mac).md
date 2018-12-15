@@ -7,3 +7,7 @@ It is invaluable to know that the boot process log, which flys by, can be viewed
 less /var/log/boot.log
 ```
 * [grub-install](https://github.com/keithy/usb-gpt-multiboot/wiki/grub-install)
+
+## Looks like EFI booting on a iMac 5,1 is never expected to work!
+
+https://bugs.freedesktop.org/show_bug.cgi?id=26891
