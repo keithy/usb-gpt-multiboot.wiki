@@ -10,4 +10,5 @@ less /var/log/boot.log
 
 ## Looks like EFI booting on a iMac 5,1 is never expected to work!
 
-https://bugs.freedesktop.org/show_bug.cgi?id=26891
+* https://bugs.freedesktop.org/show_bug.cgi?id=26891
+* https://cognitumtech.wordpress.com/2017/11/29/the-imac-51-part-2/
