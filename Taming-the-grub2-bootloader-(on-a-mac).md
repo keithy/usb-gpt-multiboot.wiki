@@ -8,6 +8,7 @@ However, it appears that the standard `grub-install` process that a linux distri
 
 For the target system (in this case the oldschool white imac 2006) an i386-efi edition of grub2 is required to start the linux OS, but without the efi based grub bootloader (if using refind). However grub-install appears unable to provide this, it always wants to provide a bootloader. The only way around this appears to be to fake it until we make it.
 
+In this instance we are running in a 64bit version of Elementary OS on the live CD, so the i386-efi edition of grub2 is not yet present, and if we are not careful to specify the *`--target=i386-efi`* we will probably end up with the wrong one.
 ```
 sudo mkdir /mnt/efi 
 sudo mount /dev/sda1 /mnt/efi # Mount the mac's hidden EFI partition
@@ -21,3 +22,5 @@ sudo grub-install --target=i386-efi \
                   /dev/sda4 
 ```
 * --no-nvram - do not try and change the nvram confguration
+
+So to fake it we need to mount the hidden EFI partition, in order to give `grub-install` a place to install the bootloader to. The bootloader will end up in the `--bootloader-id=boot` directory of the EFI partition, which can be deleted afterwards if not needed. Once grub is happy that it has somewhere to put the bootloader, it will be willing to install grub itself into `/boot/grub/i386-efi`.
